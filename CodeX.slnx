@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/examples/">
+    <Project Path="examples/NetworkingExample/NetworkingExample.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Networking.Client/Networking.Client.csproj" />
+    <Project Path="src/Networking.Contracts/Networking.Contracts.csproj" />
+    <Project Path="src/Networking.Server/Networking.Server.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Networking.Tests/Networking.Tests.csproj" />
+  </Folder>
+</Solution>
