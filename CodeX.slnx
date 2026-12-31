@@ -1,16 +1,19 @@
 <Solution>
   <Folder Name="/examples/">
+    <Project Path="examples/AegisExample/AegisExample.csproj" />
     <Project Path="examples/NetworkingExample/NetworkingExample.csproj" />
     <Project Path="examples/VectraCli.MathLib/VectraCli.MathLib.csproj" />
     <Project Path="examples/VectraCliExample/VectraCliExample.csproj" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/Aegis/Aegis.csproj" />
     <Project Path="src/Networking.Client/Networking.Client.csproj" />
     <Project Path="src/Networking.Contracts/Networking.Contracts.csproj" />
     <Project Path="src/Networking.Server/Networking.Server.csproj" />
     <Project Path="src/Vectra/Vectra.csproj" />
   </Folder>
   <Folder Name="/test/">
+    <Project Path="test/Aegis.Tests/Aegis.Tests.csproj" />
     <Project Path="test/Networking.Tests/Networking.Tests.csproj" />
     <Project Path="test/Vectra.Tests/Vectra.Tests.csproj" />
   </Folder>
