@@ -1,6 +1,12 @@
 <Solution>
   <Folder Name="/examples/">
+    <Project Path="examples/BankServer.PluginContracts/BankServer.PluginContracts.csproj" />
+    <Project Path="examples/BankServer.SamplePlugin/BankServer.SamplePlugin.csproj" />
+    <Project Path="examples/BankClient.Console/BankClient.Console.csproj" />
+    <Project Path="examples/BankClient.Shared/BankClient.Shared.csproj" />
+    <Project Path="examples/BankClient.Web/BankClient.Web.csproj" />
         <Project Path="examples/BankExample/BankExample.csproj" />
+    <Project Path="examples/BankServer/BankServer.csproj" />
       <Project Path="examples/DbNexusExample/DbNexusExample.csproj" />
     <Project Path="examples/AegisExample/AegisExample.csproj" />
     <Project Path="examples/NetworkingExample/NetworkingExample.csproj" />
@@ -17,6 +23,8 @@
     <Project Path="src/Vectra/Vectra.csproj" />
   </Folder>
   <Folder Name="/test/">
+    <Project Path="test/BankServer.Tests/BankServer.Tests.csproj" />
+    <Project Path="test/BankClient.Tests/BankClient.Tests.csproj" />
       <Project Path="test/DbNexus.Tests/DbNexus.Tests.csproj" />
     <Project Path="test/Aegis.Tests/Aegis.Tests.csproj" />
     <Project Path="test/Networking.Tests/Networking.Tests.csproj" />

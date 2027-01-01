@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Aegis\Aegis.csproj" />
+    <ProjectReference Include="..\..\src\DbNexus\DbNexus.csproj" />
+    <ProjectReference Include="..\..\src\DbNexus.PostgreSql\DbNexus.PostgreSql.csproj" />
+    <ProjectReference Include="..\..\src\Networking.Contracts\Networking.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Networking.Client\Networking.Client.csproj" />
+    <ProjectReference Include="..\..\src\Networking.Server\Networking.Server.csproj" />
+    <ProjectReference Include="..\..\src\Vectra\Vectra.csproj" />
+    <ProjectReference Include="..\BankServer.PluginContracts\BankServer.PluginContracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

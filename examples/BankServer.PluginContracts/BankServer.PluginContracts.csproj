@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Aegis\Aegis.csproj" />
+    <ProjectReference Include="..\..\src\Vectra\Vectra.csproj" />
+  </ItemGroup>
+</Project>

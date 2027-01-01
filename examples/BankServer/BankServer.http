@@ -1,0 +1,109 @@
+@baseUrl = http://127.0.0.1:5090
+@token = replace-with-role-token
+@userId = 00000000-0000-0000-0000-000000000001
+@customerId = 00000000-0000-0000-0000-000000000002
+@approvalId = 00000000-0000-0000-0000-000000000003
+@beneficiaryId = 00000000-0000-0000-0000-000000000004
+@transferId = 00000000-0000-0000-0000-000000000005
+@sourceAccount = replace-source
+@destinationAccount = replace-destination
+
+### Sign in; use the returned token for subsequent calls
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{"username":"admin","password":"change-me"}
+
+### Manager: list users
+GET {{baseUrl}}/api/v1/users
+X-Bank-Token: {{token}}
+
+### Manager: get user
+GET {{baseUrl}}/api/v1/users/{{userId}}
+X-Bank-Token: {{token}}
+
+### Manager: create a customer login
+POST {{baseUrl}}/api/v1/users
+X-Bank-Token: {{token}}
+Content-Type: application/json
+
+{"username":"customer1","password":"example-only","role":"Customer","customerId":"{{customerId}}"}
+
+### Manager or employee: list customer approvals
+GET {{baseUrl}}/api/v1/customer-approvals
+X-Bank-Token: {{token}}
+
+### Get a customer approval
+GET {{baseUrl}}/api/v1/customer-approvals/{{approvalId}}
+X-Bank-Token: {{token}}
+
+### Manager: approve a customer change
+POST {{baseUrl}}/api/v1/customer-approvals/{{approvalId}}/approve
+X-Bank-Token: {{token}}
+
+### Manager: reject a customer change
+POST {{baseUrl}}/api/v1/customer-approvals/{{approvalId}}/reject
+X-Bank-Token: {{token}}
+
+### Customer: list beneficiaries
+GET {{baseUrl}}/api/v1/beneficiaries
+X-Bank-Token: {{token}}
+
+### Customer: get a beneficiary
+GET {{baseUrl}}/api/v1/beneficiaries/{{beneficiaryId}}
+X-Bank-Token: {{token}}
+
+### Customer: add a beneficiary
+POST {{baseUrl}}/api/v1/beneficiaries
+X-Bank-Token: {{token}}
+Content-Type: application/json
+
+{"accountNumber":"{{destinationAccount}}","nickname":"Recipient"}
+
+### Customer: update a beneficiary
+PUT {{baseUrl}}/api/v1/beneficiaries/{{beneficiaryId}}
+X-Bank-Token: {{token}}
+Content-Type: application/json
+
+{"nickname":"Updated recipient"}
+
+### Customer: delete a beneficiary
+DELETE {{baseUrl}}/api/v1/beneficiaries/{{beneficiaryId}}
+X-Bank-Token: {{token}}
+
+### Customer: submit an internal transfer; reuse the ID and body for retries
+POST {{baseUrl}}/api/v1/transfers
+X-Bank-Token: {{token}}
+Content-Type: application/json
+
+{"requestId":"{{transferId}}","sourceAccount":"{{sourceAccount}}","destinationAccount":"{{destinationAccount}}","amount":5000.01,"description":"Test transfer"}
+
+### Customer or staff: list transfers
+GET {{baseUrl}}/api/v1/transfers
+X-Bank-Token: {{token}}
+
+### Get transfer
+GET {{baseUrl}}/api/v1/transfers/{{transferId}}
+X-Bank-Token: {{token}}
+
+### Manager: approve a pending transfer
+POST {{baseUrl}}/api/v1/transfers/{{transferId}}/approve
+X-Bank-Token: {{token}}
+
+### Manager: reject a pending transfer
+POST {{baseUrl}}/api/v1/transfers/{{transferId}}/reject
+X-Bank-Token: {{token}}
+
+### Manager or employee: invoke the configured sample plugin
+POST {{baseUrl}}/api/v1/commands/bank-info?subcommand=show
+X-Bank-Token: {{token}}
+Content-Type: application/json
+
+{}
+
+### Manager or employee: invoke a separate declarative operation with options
+POST {{baseUrl}}/api/v1/commands/bank-info?subcommand=describe&topic=accounts&limit=2&tag=one&tag=two
+X-Bank-Token: {{token}}
+Content-Type: application/json
+
+{}

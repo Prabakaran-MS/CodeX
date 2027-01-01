@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Networking.Client\Networking.Client.csproj" />
+  </ItemGroup>
+</Project>
