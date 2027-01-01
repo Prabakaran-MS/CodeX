@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/examples/">
+    <Project Path="examples/LicentaraExample/LicentaraExample.csproj" />
     <Project Path="examples/BankServer.PluginContracts/BankServer.PluginContracts.csproj" />
     <Project Path="examples/BankServer.SamplePlugin/BankServer.SamplePlugin.csproj" />
     <Project Path="examples/BankClient.Console/BankClient.Console.csproj" />
@@ -14,6 +15,7 @@
     <Project Path="examples/VectraCliExample/VectraCliExample.csproj" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/Licentara/Licentara.csproj" />
       <Project Path="src/DbNexus.PostgreSql/DbNexus.PostgreSql.csproj" />
       <Project Path="src/DbNexus/DbNexus.csproj" />
     <Project Path="src/Aegis/Aegis.csproj" />
@@ -23,11 +25,16 @@
     <Project Path="src/Vectra/Vectra.csproj" />
   </Folder>
   <Folder Name="/test/">
+    <Project Path="test/Licentara.Tests/Licentara.Tests.csproj" />
+    <Project Path="test/Licentara.Issuer.Tests/Licentara.Issuer.Tests.csproj" />
     <Project Path="test/BankServer.Tests/BankServer.Tests.csproj" />
     <Project Path="test/BankClient.Tests/BankClient.Tests.csproj" />
       <Project Path="test/DbNexus.Tests/DbNexus.Tests.csproj" />
     <Project Path="test/Aegis.Tests/Aegis.Tests.csproj" />
     <Project Path="test/Networking.Tests/Networking.Tests.csproj" />
     <Project Path="test/Vectra.Tests/Vectra.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Licentara.Issuer/Licentara.Issuer.csproj" />
   </Folder>
 </Solution>
